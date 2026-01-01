@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Darija Translator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c1272d;
+            --bg: #ffffff;
+            --text-main: #111827;
+            --text-sub: #6b7280;
+            --border: #f3f4f6;
+            --surface-hover: #f9fafb;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 360px;
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 4px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .input-card:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(193, 39, 45, 0.08);
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        textarea {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-main);
+            resize: none;
+            min-height: 70px;
+            outline: none;
+        }
+
+        textarea::placeholder {
+            color: #d1d5db;
+        }
+
+        .output-card {
+            background: var(--surface-hover);
+            border-color: transparent;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        button.icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        button.icon-btn:hover {
+            color: var(--primary);
+            background: rgba(193, 39, 45, 0.05);
+        }
+
+        button.primary-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+            margin-top: 4px;
+        }
+
+        button.primary-btn:hover {
+            opacity: 0.95;
+        }
+
+        button.primary-btn:active {
+            transform: scale(0.99);
+        }
+
+        /* Utils */
+        .divider {
+            display: none;
+        }
+
+        .badge {
+            display: none;
+        }
+
+        #status {
+            font-size: 12px;
+            text-align: center;
+            color: var(--text-sub);
+            height: 18px;
+            opacity: 0.8;
+        }
+
+        .history-section {
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .history-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        #clearHistory {
+            width: 100%;
+            margin-top: 12px;
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            font-size: 11px;
+            cursor: pointer;
+            text-decoration: underline;
+            opacity: 0.6;
+        }
+
+        #clearHistory:hover {
+            opacity: 1;
+        }
+
+        .history-list {
+            padding: 0;
+            max-height: 90px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="brand">
+                <div class="logo-circle">D</div><span class="title">Darija Translator</span>
+            </div><span class="badge">Coupe d'Afrique</span>
+        </div>
+        <div class="input-card">
+            <div class="label-row"><span class="field-label">Texte Source (Anglais)</span><button id="micBtn"
+                    class="icon-btn" title="Dicter"><svg width="16" height="16" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z">
+                        </path>
+                    </svg></button></div><textarea id="original"
+                placeholder="Saisir ou coller votre texte anglais ici..."></textarea>
+        </div>
+        <div class="input-card output-card">
+            <div class="label-row"><span class="field-label" style="color: var(--secondary);">Traduction Darija</span>
+            </div><textarea id="translated" readonly placeholder="La traduction apparaîtra ici..."></textarea>
+            <div class="result-actions"><button id="speakBtn" class="icon-btn" title="Écouter"><svg width="16"
+                        height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z">
+                        </path>
+                    </svg></button><button id="copyBtn" class="icon-btn" title="Copier"><svg width="16" height="16"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3">
+                        </path>
+                    </svg></button></div>
+        </div><button id="translateBtn" class="primary-btn"><span>TRADUIRE MAINTENANT</span><svg width="16" height="16"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg></button>
+        <div id="status"></div>
+        <div class="divider"></div>
+        <div>
+            <div class="history-title">Récemment</div>
+            <div id="historyList" class="history-list">
+                < !-- Items injectés par JS -->
+            </div>
+        </div><button id="clearHistory"
+            style="width:100%; margin-top:12px; background:none; border:none; color:#9ca3af; font-size:11px; cursor:pointer; text-decoration: underline;">Effacer
+            l'historique</button>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
